@@ -1,3 +1,7 @@
+[![make.fun · token-radar-01](https://make.fun/badge/token-radar-01.svg)](https://make.fun/bounty/token-radar-01)
+[![rank](https://make.fun/badge/token-radar-01/risman8/token-radar-entry/rank.svg)](https://make.fun/bounty/token-radar-01)
+[![reward](https://make.fun/badge/token-radar-01/risman8/token-radar-entry/reward.svg)](https://make.fun/bounty/token-radar-01)
+
 # Token Radar — model radar-3 (fitted)
 
 Build the best token launch radar: a program that reads the sealed
