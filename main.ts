@@ -1,10 +1,12 @@
-// Token launch radar, model radar-2 (Node 22, standard library only).
+// Token launch radar, model radar-3 (Node 22, standard library only).
 //
-// Reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>), scores
-// every pre-token protocol with the model in lib/model.ts, writes the ranked board to
-// /output/board.json and the dashboard's data to /output/data.js, copies this entry's
-// dashboard/ and screenshots/ to /output, and writes /output/dossier.json with the
-// vendored make.fun library. Nothing here touches the network, installs anything, or
+// Reads the sealed snapshot from /input/snapshot.json (or --input <file|dir>), fits
+// the value model (log mcap on log TVL over traded comps) and the launch-odds
+// model (logistic on the peers' token record) at run time, validates both
+// held-out and walk-forward, writes the ranked board to /output/board.json and
+// the dashboard's data to /output/data.js, copies this entry's dashboard/ and
+// screenshots/ to /output, and writes /output/dossier.json with the vendored
+// make.fun library. Nothing here touches the network, installs anything, or
 // reads the clock: two runs over the same snapshot write identical bytes.
 //
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
@@ -86,5 +88,7 @@ writeFileSync(join(out, 'dossier.json'), buildDossier(out, { text_max_bytes: TEX
 
 process.stdout.write(
   `token radar: ${snapshot.protocols.length} protocols, ${snapshot.watchlist.length} on the watchlist, ${board.length} rows scored (${radar.early_size} early, ${radar.live_size} live set aside)\n` +
+    `token radar: value fit log(mcap) = ${radar.model.value_intercept} + ${radar.model.value_log_tvl_slope} * log(TVL), n=${radar.model.value_fit_n}, CV R2 ${radar.model.value_cv_r2}, walk-forward R2 ${radar.model.value_walk_forward_r2.join('/')}\n` +
+    `token radar: odds fit CV AUC ${radar.model.odds_cv_auc}, Brier ${radar.model.odds_cv_brier}, walk-forward AUC ${radar.model.odds_walk_forward_auc.join('/')}\n` +
     `token radar: wrote ${join(out, 'board.json')}, ${join(out, 'data.js')}, ${join(out, 'dashboard')} (${dashboardFiles.length} files), ${join(out, 'screenshots')} (${shots.length} images) and ${join(out, 'dossier.json')}\n`,
 );
